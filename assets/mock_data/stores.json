@@ -1,0 +1,37 @@
+{
+  "stores": [
+    {
+      "id": "1",
+      "name": "Fresh Market",
+      "description": "Your neighborhood grocery store with fresh produce and daily essentials",
+      "category": "Grocery",
+      "rating": 4.5,
+      "deliveryTime": "20-30 min",
+      "deliveryFee": 2.99,
+      "imageUrl": "assets/images/placeholder.png",
+      "isOpen": true
+    },
+    {
+      "id": "2",
+      "name": "Pizza Corner",
+      "description": "Authentic Italian pizzas made with fresh ingredients",
+      "category": "Restaurant",
+      "rating": 4.7,
+      "deliveryTime": "25-40 min",
+      "deliveryFee": 1.99,
+      "imageUrl": "assets/images/placeholder.png",
+      "isOpen": true
+    },
+    {
+      "id": "3",
+      "name": "Tech Store",
+      "description": "Latest gadgets and electronics",
+      "category": "Electronics",
+      "rating": 4.2,
+      "deliveryTime": "45-60 min",
+      "deliveryFee": 4.99,
+      "imageUrl": "assets/images/placeholder.png",
+      "isOpen": false
+    }
+  ]
+}
