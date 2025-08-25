@@ -65,6 +65,7 @@ flutter:
     - assets/icons/
     - assets/animations/
     - assets/mock_data/
+    - assets/fonts/
   
   fonts:
     - family: Inter
