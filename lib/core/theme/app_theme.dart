@@ -2,21 +2,30 @@ import 'package:flutter/material.dart';
 
 class AppTheme {
   // Modern Color Palette
+  // Primary Colors
   static const Color primaryGreen = Color(0xFF00BF63); // Vibrant, modern green
   static const Color primaryGreenDark = Color(0xFF00A855); // Darker green for buttons
   static const Color primaryGreenLight = Color(0xFFE8F5E8); // Light green background
+  
+  // Secondary Colors
   static const Color secondaryBlue = Color(0xFF1976D2); // Professional blue accent
+  static const Color secondaryYellow = Color(0xFFFFC107); // Yellow accent
+  
+  // Surface Colors
   static const Color neutralBackground = Color(0xFFFFFFFF); // Clean white background
   static const Color surfaceColor = Color(0xFFFFFFFF);
   static const Color surfaceElevated = Color(0xFFFAFAFA); // Slightly elevated surfaces
+  
+  // Text Colors
   static const Color textPrimary = Color(0xFF212121); // High contrast black
   static const Color textSecondary = Color(0xFF757575); // Medium gray
   static const Color textTertiary = Color(0xFFBDBDBD); // Light gray for placeholders
+  
+  // Basic Colors
   static const Color white = Color(0xFFFFFFFF);
   static const Color error = Color(0xFFE53935);
   static const Color success = Color(0xFF43A047);
   static const Color warning = Color(0xFFFF9800);
-  static const Color secondaryYellow = Color(0xFFFFC107);
   static const Color divider = Color(0xFFE0E0E0);
   static const Color shadow = Color(0x1A000000);
 
@@ -37,7 +46,7 @@ class AppTheme {
         onSurface: textPrimary,
         onBackground: textPrimary,
       ),
-      fontFamily: 'Inter',
+      fontFamily: 'Roboto',
       
       // App Bar Theme
       appBarTheme: const AppBarTheme(
@@ -47,7 +56,7 @@ class AppTheme {
         centerTitle: true,
         shadowColor: divider,
         titleTextStyle: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: textPrimary,
@@ -67,7 +76,7 @@ class AppTheme {
             borderRadius: BorderRadius.circular(16),
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Roboto',
             fontSize: 16,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.5,
@@ -81,7 +90,7 @@ class AppTheme {
           foregroundColor: primaryGreen,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           textStyle: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Roboto',
             fontSize: 14,
             fontWeight: FontWeight.w500,
           ),
@@ -98,7 +107,7 @@ class AppTheme {
             borderRadius: BorderRadius.circular(12),
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Inter',
+            fontFamily: 'Roboto',
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
@@ -157,12 +166,12 @@ class AppTheme {
         selectedItemColor: primaryGreen,
         unselectedItemColor: textTertiary,
         selectedLabelStyle: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
         unselectedLabelStyle: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 12,
           fontWeight: FontWeight.w500,
         ),
@@ -173,91 +182,91 @@ class AppTheme {
       // Text Theme
       textTheme: const TextTheme(
         displayLarge: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 32,
           fontWeight: FontWeight.bold,
           color: textPrimary,
         ),
         displayMedium: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 28,
           fontWeight: FontWeight.bold,
           color: textPrimary,
         ),
         displaySmall: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 24,
           fontWeight: FontWeight.w600,
           color: textPrimary,
         ),
         headlineLarge: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 22,
           fontWeight: FontWeight.w600,
           color: textPrimary,
         ),
         headlineMedium: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: textPrimary,
         ),
         headlineSmall: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: textPrimary,
         ),
         titleLarge: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 16,
           fontWeight: FontWeight.w600,
           color: textPrimary,
         ),
         titleMedium: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 14,
           fontWeight: FontWeight.w500,
           color: textPrimary,
         ),
         titleSmall: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: textPrimary,
         ),
         bodyLarge: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 16,
           fontWeight: FontWeight.normal,
           color: textPrimary,
         ),
         bodyMedium: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 14,
           fontWeight: FontWeight.normal,
           color: textPrimary,
         ),
         bodySmall: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 12,
           fontWeight: FontWeight.normal,
           color: textSecondary,
         ),
         labelLarge: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 14,
           fontWeight: FontWeight.w500,
           color: textPrimary,
         ),
         labelMedium: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: textPrimary,
         ),
         labelSmall: TextStyle(
-          fontFamily: 'Inter',
+          fontFamily: 'Roboto',
           fontSize: 10,
           fontWeight: FontWeight.w500,
           color: textSecondary,
@@ -276,7 +285,7 @@ class AppTheme {
         primary: primaryGreenLight,
         secondary: secondaryYellow,
       ),
-      fontFamily: 'Inter',
+      fontFamily: 'Roboto',
     );
   }
 
@@ -293,4 +302,15 @@ class AppTheme {
   static const Color statusOnTheWay = Color(0xFF9C27B0);
   static const Color statusDelivered = Color(0xFF4CAF50);
   static const Color statusCancelled = Color(0xFFD32F2F);
+  
+  // Animation Durations
+  static const Duration shortAnimation = Duration(milliseconds: 200);
+  static const Duration mediumAnimation = Duration(milliseconds: 300);
+  static const Duration longAnimation = Duration(milliseconds: 500);
+  
+  // Border Radius
+  static const BorderRadius smallRadius = BorderRadius.all(Radius.circular(8));
+  static const BorderRadius mediumRadius = BorderRadius.all(Radius.circular(16));
+  static const BorderRadius largeRadius = BorderRadius.all(Radius.circular(24));
+  static const BorderRadius extraLargeRadius = BorderRadius.all(Radius.circular(32));
 }
