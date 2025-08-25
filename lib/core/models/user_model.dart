@@ -58,6 +58,39 @@ class UserModel {
     };
   }
 
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'email': email,
+      'phone': phone,
+      'role': role.toString().split('.').last,
+      'addresses': addresses.map((addr) => addr.toMap()).toList(),
+      'profileImageUrl': profileImageUrl,
+      'createdAt': createdAt.millisecondsSinceEpoch,
+      'updatedAt': updatedAt.millisecondsSinceEpoch,
+    };
+  }
+
+  factory UserModel.fromMap(Map<String, dynamic> map) {
+    return UserModel(
+      id: map['id'] ?? '',
+      name: map['name'] ?? '',
+      email: map['email'] ?? '',
+      phone: map['phone'] ?? '',
+      role: UserRole.values.firstWhere(
+        (e) => e.toString() == 'UserRole.${map['role']}',
+        orElse: () => UserRole.customer,
+      ),
+      addresses: (map['addresses'] as List<dynamic>?)
+          ?.map((addr) => Address.fromMap(addr))
+          .toList() ?? [],
+      profileImageUrl: map['profileImageUrl'],
+      createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt'] ?? 0),
+      updatedAt: DateTime.fromMillisecondsSinceEpoch(map['updatedAt'] ?? 0),
+    );
+  }
+
   UserModel copyWith({
     String? name,
     String? email,

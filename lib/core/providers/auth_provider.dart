@@ -3,34 +3,44 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/user_model.dart';
 import '../services/firebase_service.dart';
+import '../services/demo_auth_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   User? _firebaseUser;
   UserModel? _user;
   bool _isLoading = false;
   String? _errorMessage;
+  static const bool _isDemoMode = true; // Set to false for Firebase
 
   // Getters
   User? get firebaseUser => _firebaseUser;
   UserModel? get user => _user;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
-  bool get isAuthenticated => _firebaseUser != null;
+  bool get isAuthenticated => _isDemoMode ? _user != null : _firebaseUser != null;
 
   AuthProvider() {
     _initializeAuth();
   }
 
   void _initializeAuth() {
-    FirebaseService.auth.authStateChanges().listen((User? user) {
-      _firebaseUser = user;
-      if (user != null) {
-        _loadUserData(user.uid);
-      } else {
-        _user = null;
-      }
-      notifyListeners();
-    });
+    if (_isDemoMode) {
+      DemoAuthService.initializeDemoUsers();
+      DemoAuthService.authStateChanges.listen((UserModel? user) {
+        _user = user;
+        notifyListeners();
+      });
+    } else {
+      FirebaseService.auth.authStateChanges().listen((User? user) {
+        _firebaseUser = user;
+        if (user != null) {
+          _loadUserData(user.uid);
+        } else {
+          _user = null;
+        }
+        notifyListeners();
+      });
+    }
   }
 
   Future<void> _loadUserData(String uid) async {
@@ -50,21 +60,28 @@ class AuthProvider extends ChangeNotifier {
     _clearError();
 
     try {
-      final credential = await FirebaseService.auth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-      
-      if (credential.user != null) {
-        await _loadUserData(credential.user!.uid);
-        return true;
+      if (_isDemoMode) {
+        final user = await DemoAuthService.signInWithEmailAndPassword(email, password);
+        _user = user;
+        return user != null;
+      } else {
+        final credential = await FirebaseService.auth.signInWithEmailAndPassword(
+          email: email,
+          password: password,
+        );
+        
+        if (credential.user != null) {
+          await _loadUserData(credential.user!.uid);
+          return true;
+        }
+        return false;
       }
-      return false;
     } on FirebaseAuthException catch (e) {
       _setError(_getAuthErrorMessage(e.code));
       return false;
     } catch (e) {
-      _setError('An unexpected error occurred. Please try again.');
+      String errorCode = e.toString().replaceAll('Exception: ', '');
+      _setError(_getAuthErrorMessage(errorCode));
       return false;
     } finally {
       _setLoading(false);
@@ -82,42 +99,55 @@ class AuthProvider extends ChangeNotifier {
     _clearError();
 
     try {
-      final credential = await FirebaseService.auth.createUserWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-
-      if (credential.user != null) {
-        final user = UserModel(
-          id: credential.user!.uid,
-          name: name,
+      if (_isDemoMode) {
+        final user = await DemoAuthService.createUserWithEmailAndPassword(
           email: email,
+          password: password,
+          name: name,
           phone: phone,
           role: role,
-          createdAt: DateTime.now(),
-          updatedAt: DateTime.now(),
+        );
+        _user = user;
+        return user != null;
+      } else {
+        final credential = await FirebaseService.auth.createUserWithEmailAndPassword(
+          email: email,
+          password: password,
         );
 
-        await FirebaseService.usersCollection
-            .doc(credential.user!.uid)
-            .set(user.toFirestore());
+        if (credential.user != null) {
+          final user = UserModel(
+            id: credential.user!.uid,
+            name: name,
+            email: email,
+            phone: phone,
+            role: role,
+            createdAt: DateTime.now(),
+            updatedAt: DateTime.now(),
+          );
 
-        _user = user;
-        
-        // Subscribe to FCM topic based on role
-        final fcmToken = await FirebaseService.getFCMToken();
-        if (fcmToken != null) {
-          await FirebaseService.subscribeToTopic(role.toString().split('.').last);
+          await FirebaseService.usersCollection
+              .doc(credential.user!.uid)
+              .set(user.toFirestore());
+
+          _user = user;
+          
+          // Subscribe to FCM topic based on role
+          final fcmToken = await FirebaseService.getFCMToken();
+          if (fcmToken != null) {
+            await FirebaseService.subscribeToTopic(role.toString().split('.').last);
+          }
+
+          return true;
         }
-
-        return true;
+        return false;
       }
-      return false;
     } on FirebaseAuthException catch (e) {
       _setError(_getAuthErrorMessage(e.code));
       return false;
     } catch (e) {
-      _setError('An unexpected error occurred. Please try again.');
+      String errorCode = e.toString().replaceAll('Exception: ', '');
+      _setError(_getAuthErrorMessage(errorCode));
       return false;
     } finally {
       _setLoading(false);
@@ -127,7 +157,11 @@ class AuthProvider extends ChangeNotifier {
   Future<void> signOut() async {
     _setLoading(true);
     try {
-      await FirebaseService.auth.signOut();
+      if (_isDemoMode) {
+        await DemoAuthService.signOut();
+      } else {
+        await FirebaseService.auth.signOut();
+      }
       _user = null;
     } catch (e) {
       _setError('Error signing out. Please try again.');
@@ -141,8 +175,13 @@ class AuthProvider extends ChangeNotifier {
     _clearError();
 
     try {
-      await FirebaseService.auth.sendPasswordResetEmail(email: email);
-      return true;
+      if (_isDemoMode) {
+        await DemoAuthService.sendPasswordResetEmail(email);
+        return true;
+      } else {
+        await FirebaseService.auth.sendPasswordResetEmail(email: email);
+        return true;
+      }
     } on FirebaseAuthException catch (e) {
       _setError(_getAuthErrorMessage(e.code));
       return false;
